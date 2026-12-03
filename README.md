@@ -1,7 +1,7 @@
 # Cozy Crafters private CitizensCMD fork
 
 Private maintenance fork for **Paper 26.2 and 26.3 / Java 25**, using one
-**2.7.3-cozy.5** JAR. Keeps the `CitizensCMD` plugin name, `/npcmd`, permissions,
+**2.7.3-cozy.6** JAR. Keeps the `CitizensCMD` plugin name, `/npcmd`, permissions,
 NPC IDs, and existing data paths. Built against Citizens API 2.0.43-SNAPSHOT;
 the server must also run a Citizens build that supports its Minecraft version.
 This updates the CitizensCMD addon, not the separate Citizens NPC plugin.
@@ -13,7 +13,7 @@ JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home mvn cle
 ```
 
 On other systems, set `JAVA_HOME` to the installed Java 25 JDK.
-Install `target/CitizensCMD-2.7.3-cozy.5.jar`, not the `original-` JAR.
+Install `target/CitizensCMD-2.7.3-cozy.6.jar`, not the `original-` JAR.
 Maven resolves dependencies from their public repositories; Citizens and Triumph
 remain snapshot dependencies inherited from the upstream build setup.
 
@@ -59,7 +59,23 @@ For a seasonal spawn built with the same layout, copy every NPC across in one go
 Each copy lands at the same x/y/z in the target world with the same skin, settings and click
 commands; the originals stay. Running it again only copies NPCs that don't have a copy there yet.
 Copies get new NPC ids, so other plugins that point at an NPC id still point at the original.
-Remove copies afterwards with Citizens' own `/npc remove`.
+Remove copies afterwards with Citizens' own `/npc remove`. Copies keep the original's name; see the
+next section if their nametags misbehave.
+
+## Fixing player NPCs that share a name
+
+Player NPCs hide their nametag through a scoreboard entry keyed by their name, so two player NPCs with
+the same name (for example after `/npc copy` or `copyworld`) fight over it: the nametag shows when it
+shouldn't and `/npc name` seems to do nothing. To give every player NPC a unique name:
+
+```text
+/npcmd fixnames          (lists the renames)
+/npcmd fixnames confirm  (renames them)
+```
+
+The oldest NPC with each name keeps it; the others get a number, e.g. `Santa 2`, trimmed to fit 16
+characters. Names that differ only in case, colour codes or after the 16th character count as the same.
+Afterwards, run `/npc name` on any renamed NPC whose nametag should still be hidden.
 
 ## NPC sounds
 

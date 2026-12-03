@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.3-cozy.6 — 2026-12-03
+
+- New `/npcmd fixnames [confirm]` (`citizenscmd.fixnames`, op): finds player NPCs that share a name and
+  renames all but the oldest (`Santa 2`, `Santa 3`, ...). Shared names made hidden nametags show again
+  and stopped `/npc name` from toggling them on copied NPCs. Without `confirm` it only lists the renames.
+
 ## 2.7.3-cozy.5 — 2026-11-23
 
 - New `/npcmd copyworld <from> <to> [confirm]` (`citizenscmd.copyworld`, op): copies every NPC in one

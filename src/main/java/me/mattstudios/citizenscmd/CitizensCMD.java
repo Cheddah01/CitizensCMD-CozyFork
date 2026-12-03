@@ -54,6 +54,7 @@ import me.mattstudios.citizenscmd.api.CitizensCMDAPI;
 import me.mattstudios.citizenscmd.commands.AddCommand;
 import me.mattstudios.citizenscmd.commands.CooldownCommand;
 import me.mattstudios.citizenscmd.commands.CopyWorldCommand;
+import me.mattstudios.citizenscmd.commands.FixNamesCommand;
 import me.mattstudios.citizenscmd.commands.EditCommand;
 import me.mattstudios.citizenscmd.commands.HelpCommand;
 import me.mattstudios.citizenscmd.commands.ListCommand;
@@ -297,7 +298,8 @@ public final class CitizensCMD extends JavaPlugin {
                 new PriceCommand(this),
                 new ReloadCommand(this),
                 new RemoveCommand(this),
-                new CopyWorldCommand(this)
+                new CopyWorldCommand(this),
+                new FixNamesCommand(this)
                 ).forEach(commandManager::registerCommand);
     }
 

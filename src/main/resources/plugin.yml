@@ -42,5 +42,8 @@ permissions:
   citizenscmd.copyworld:
     description: Copy every NPC in one world to another (/npcmd copyworld).
     default: op
+  citizenscmd.fixnames:
+    description: Rename player NPCs that share a name (/npcmd fixnames).
+    default: op
   citizenscmd.bypass:
     default: false
